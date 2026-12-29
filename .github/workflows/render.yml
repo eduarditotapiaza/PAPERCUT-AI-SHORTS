@@ -49,9 +49,6 @@ jobs:
         run: |
           cp ../scripts/add-audio.sh add-audio.sh
           chmod +x add-audio.sh
-          mkdir -p out
-          mv out/mensaje.mp4 out/mensaje-video.mp4
-          mv out/mensaje-video.mp4 out/mensaje.mp4
           ./add-audio.sh
 
       - name: Upload finished video
