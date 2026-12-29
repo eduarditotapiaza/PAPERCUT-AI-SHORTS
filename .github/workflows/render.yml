@@ -19,9 +19,6 @@ jobs:
         with:
           node-version: "22.18.0"
 
-      - name: Enable pnpm
-        run: corepack enable
-
       - name: Install FFmpeg
         run: |
           sudo apt-get update
@@ -33,12 +30,12 @@ jobs:
       - name: Install project dependencies
         working-directory: papercut-film
         run: |
-          pnpm install
-          pnpm exec playwright install --with-deps chromium
+          npm install
+          npx playwright-core install chromium
 
       - name: Render starter video
         working-directory: papercut-film
-        run: pnpm render hello
+        run: npm run render hello
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
