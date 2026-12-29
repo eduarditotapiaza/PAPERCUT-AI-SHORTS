@@ -9,7 +9,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -19,12 +19,12 @@ jobs:
         with:
           node-version: "22.18.0"
 
-      - name: Install FFmpeg
+      - name: Install system tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
 
-      - name: Create Papermotion starter project
+      - name: Create Papermotion project
         run: npm create papermotion@latest -- papercut-film --yes
 
       - name: Install project dependencies
@@ -33,14 +33,31 @@ jobs:
           npm install
           npx playwright-core install chromium
 
-      - name: Render starter video
+      - name: Add Daniel's original scene
         working-directory: papercut-film
-        run: npm run render hello
+        run: |
+          mkdir -p examples/mensaje
+          cp ../escenas/mensaje/main.ts examples/mensaje/main.ts
+          cp ../escenas/catalog.ts examples/catalog.ts
 
-      - name: Upload MP4
+      - name: Render the vertical short
+        working-directory: papercut-film
+        run: npm run render mensaje
+
+      - name: Add Spanish narration and sound
+        working-directory: papercut-film
+        run: |
+          cp ../scripts/add-audio.sh add-audio.sh
+          chmod +x add-audio.sh
+          mkdir -p out
+          mv out/mensaje.mp4 out/mensaje-video.mp4
+          mv out/mensaje-video.mp4 out/mensaje.mp4
+          ./add-audio.sh
+
+      - name: Upload finished video
         uses: actions/upload-artifact@v4
         with:
-          name: papercut-short
-          path: papercut-film/out/hello.mp4
+          name: daniel-mensaje-del-futuro
+          path: papercut-film/out/mensaje-final.mp4
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
