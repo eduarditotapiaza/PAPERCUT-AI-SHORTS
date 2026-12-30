@@ -24,8 +24,8 @@ const common = (id,d) => {
  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4e8c9"/><stop offset="1" stop-color="#c8d0c7"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="8" flood-opacity=".25"/></filter></defs>
  <rect width="400" height="760" rx="30" fill="url(#bg)"/><path d="M0 610 Q100 540 200 610 T400 610 V760 H0Z" fill="#29465a" opacity=".12"/>
  <g filter="url(#shadow)"><path d="M40 720 Q40 490 110 470 L200 440 L290 470 Q360 490 360 720Z" fill="${d.dark}" stroke="#243746" stroke-width="12"/>${chest}
- ${hair}${headgear}${mask}
  <path d="M132 235 Q200 185 268 235 L260 380 Q245 440 200 450 Q155 440 140 380Z" fill="${id==='doom'?'#bfc6c9':'#dcae8a'}" opacity="${id==='doom'?'0':'1'}"/>
+ ${hair}${headgear}${mask}
  </g><path d="M30 680 L370 680" stroke="#d5b66a" stroke-width="8"/><text x="200" y="735" text-anchor="middle" font-family="Arial" font-weight="900" font-size="23" fill="#fffdf3" stroke="#243746" stroke-width="1">${d.name}</text>
  </svg>`;
 };
