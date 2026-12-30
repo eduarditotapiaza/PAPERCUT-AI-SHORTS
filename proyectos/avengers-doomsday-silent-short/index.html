@@ -2,42 +2,42 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avengers: Doomsday — Short silencioso</title>
+<title>Avengers: Doomsday — Paper-Cut Character Short</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#102b48;overflow:hidden}
-body{display:grid;place-items:center}canvas{width:min(100vw,56.25vh);height:min(177.777vw,100vh);display:block;background:#527b9b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#102b48;overflow:hidden}body{display:grid;place-items:center}
+canvas{width:min(100vw,56.25vh);height:min(177.777vw,100vh);display:block;background:#527b9b}
 </style>
-</head>
-<body><canvas id="screen" width="1080" height="1920"></canvas>
+</head><body><canvas id="screen" width="1080" height="1920"></canvas>
 <script>
 const c=document.querySelector('#screen'),x=c.getContext('2d'),W=1080,H=1920;
+const ids=['doom','captain','thor','ironman'],characters={};
+const loaded=ids.map(id=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{characters[id]=im;resolve()};im.onerror=reject;im.src='assets/characters/'+id+'.svg'}));
 const scenes=[
-{a:0,b:4,top:'¿EL MAYOR REGRESO',bottom:'O EL MAYOR ERROR DE MARVEL?',kind:0},
-{a:4,b:8,top:'LOS HÉROES REGRESAN…',bottom:'PERO DOOM TAMBIÉN.',kind:1},
-{a:8,b:12,top:'¿CUÁNTOS PERSONAJES',bottom:'CABEN EN UNA SOLA HISTORIA?',kind:2},
-{a:12,b:16,top:'MÁS NOSTALGIA. MÁS HÉROES.',bottom:'¿Y MENOS ESPACIO PARA LA HISTORIA?',kind:3},
-{a:16,b:20,top:'NO BASTA CON SORPRENDERNOS.',bottom:'MARVEL TIENE QUE CONVENCERNOS.',kind:4},
-{a:20,b:24,top:'¿OBRA MAESTRA',bottom:'O PURA NOSTALGIA? ¡COMENTA!',kind:5}
+{a:0,b:4,top:'¿EL MAYOR REGRESO',bottom:'O EL MAYOR ERROR DE MARVEL?',who:['doom'],label:'EL ENEMIGO'},
+{a:4,b:8,top:'LOS HÉROES REGRESAN…',bottom:'PERO DOOM TAMBIÉN.',who:['captain','thor','ironman','doom'],label:'HÉROES Y AMENAZA'},
+{a:8,b:12,top:'¿CUÁNTOS PERSONAJES',bottom:'CABEN EN UNA SOLA HISTORIA?',who:['captain','thor','ironman'],label:'UN UNIVERSO ENTERO'},
+{a:12,b:16,top:'MÁS NOSTALGIA. MÁS HÉROES.',bottom:'¿Y MENOS ESPACIO PARA LA HISTORIA?',who:['captain','thor','ironman'],label:'EL PESO DEL REGRESO'},
+{a:16,b:20,top:'NO BASTA CON SORPRENDERNOS.',bottom:'MARVEL TIENE QUE CONVENCERNOS.',who:['doom'],label:'EL JUICIO FINAL'},
+{a:20,b:24,top:'¿OBRA MAESTRA',bottom:'O PURA NOSTALGIA? ¡COMENTA!',who:['captain','doom'],label:'¿QUÉ OPINAS?'}
 ];
-function rr(a,b,t){return Math.max(a,Math.min(b,t))}
-function text(s,y,size=62){x.save();x.textAlign='center';x.textBaseline='middle';x.font='900 '+size+'px Arial';x.lineWidth=12;x.strokeStyle='#102b48';x.strokeText(s,W/2,y);x.fillStyle='#fffdf3';x.fillText(s,W/2,y);x.restore()}
-function stick(px,py,scale=1,opt={}){x.save();x.translate(px,py);x.scale(scale,scale);x.lineCap='round';x.lineJoin='round';x.strokeStyle=opt.color||'#fffdf3';x.lineWidth=15;x.beginPath();x.arc(0,-100,48,0,Math.PI*2);x.stroke();x.beginPath();x.moveTo(0,-50);x.lineTo(0,100);x.moveTo(0,-5);x.lineTo(-65,55);x.moveTo(0,-5);x.lineTo(65,55);x.moveTo(0,100);x.lineTo(-55,190);x.moveTo(0,100);x.lineTo(55,190);x.stroke();x.fillStyle=opt.eye||'#102b48';x.beginPath();x.arc(-16,-108,6,0,7);x.arc(16,-108,6,0,7);x.fill();if(opt.sad){x.beginPath();x.arc(0,-75,17,1.1,2.05);x.stroke()}else{x.beginPath();x.arc(0,-78,18,.15,2.95);x.stroke()}x.restore()}
-function doom(px,py,s=1){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle='#1c3548';x.strokeStyle='#d6b66d';x.lineWidth=10;x.beginPath();x.moveTo(-65,-165);x.lineTo(-48,-235);x.lineTo(0,-270);x.lineTo(48,-235);x.lineTo(65,-165);x.lineTo(50,-60);x.lineTo(-50,-60);x.closePath();x.fill();x.stroke();x.fillStyle='#b9d7b4';x.fillRect(-33,-188,20,9);x.fillRect(13,-188,20,9);x.fillStyle='#d6b66d';x.fillRect(-48,-55,96,210);x.strokeStyle='#d6b66d';x.beginPath();x.moveTo(-48,-30);x.lineTo(-105,80);x.moveTo(48,-30);x.lineTo(105,80);x.moveTo(-48,155);x.lineTo(-80,260);x.moveTo(48,155);x.lineTo(80,260);x.stroke();x.restore()}
-function sceneArt(k,t){let p=rr(0,1,(t%4)/4);if(k===0){stick(300,1040,1.35,{sad:true});x.fillStyle='#e4c46e';x.fillRect(550,700,390,570);x.strokeStyle='#fff';x.lineWidth=14;x.strokeRect(550,700,390,570);doom(745,1120,.9);text('¿LISTOS?',1450,54)}
-if(k===1){for(let i=0;i<4;i++)stick(180+i*240,1110,0.75,{color:i%2?'#f6d36f':'#fffdf3'});doom(540,1480,.7);x.fillStyle='#e7c66c';x.font='bold 42px Arial';x.textAlign='center';x.fillText('EL REGRESO…',540,650)}
-if(k===2){for(let i=0;i<12;i++){let px=150+(i%4)*260,py=850+Math.floor(i/4)*300;stick(px,py,.45,{color:i%2?'#f6d36f':'#fffdf3'})}x.fillStyle='#edcf76';x.fillRect(100,1570,880,12)}
-if(k===3){stick(540,1050,1.15,{sad:true});for(let i=0;i<9;i++){let a=i*Math.PI*2/9;stick(540+Math.cos(a)*320,1110+Math.sin(a)*270,.38,{color:'#f3d17a'})}x.fillStyle='#edcf76';x.font='bold 40px Arial';x.textAlign='center';x.fillText('¡ORDEN, POR FAVOR!',540,650)}
-if(k===4){doom(540,1080,1.1);for(let i=0;i<3;i++)stick(170+i*370,1510,.42,{color:'#f5d17a'})}
-if(k===5){stick(280,1120,.9);doom(800,1120,.72);x.fillStyle='#e5c36d';x.fillRect(100,1510,380,110);x.fillRect(600,1510,380,110);x.fillStyle='#102b48';x.font='bold 36px Arial';x.textAlign='center';x.fillText('OBRA MAESTRA',290,1580);x.fillText('NOSTALGIA',790,1580)}}
-function renderAt(t){x.clearRect(0,0,W,H);let s=scenes.find(q=>t>=q.a&&t<q.b)||scenes[5],k=s.kind;
-x.fillStyle='#527b9b';x.fillRect(0,0,W,H);x.fillStyle='#102b48';x.fillRect(0,0,W,190);x.fillStyle='#e7c66c';x.fillRect(0,185,W,12);
-x.fillStyle='rgba(10,31,53,.24)';for(let i=0;i<8;i++)x.fillRect(i*155,260,2,1300);
-x.textAlign='center';x.fillStyle='#f1d27c';x.font='bold 34px Arial';x.fillText('CINE EN 30 SEGUNDOS',540,105);
-sceneArt(k,t);
-x.fillStyle='#102b48';x.fillRect(38,270,1004,300);x.strokeStyle='#e8c96f';x.lineWidth=7;x.strokeRect(38,270,1004,300);
-text(s.top,385,55);text(s.bottom,480,55);
-x.fillStyle='#102b48';x.fillRect(0,1770,W,150);x.fillStyle='#e8c96f';x.font='bold 30px Arial';x.fillText('AVENGERS: DOOMSDAY  •  OPINIÓN',540,1830);
-x.fillStyle='rgba(255,255,255,.35)';x.fillRect(80,1880,920,8);x.fillStyle='#e8c96f';x.fillRect(80,1880,920*rr(0,1,t/24),8);
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function text(s,y,size=58){x.save();x.textAlign='center';x.textBaseline='middle';x.font='900 '+size+'px Arial';x.lineWidth=12;x.strokeStyle='#102b48';x.strokeText(s,W/2,y);x.fillStyle='#fffdf3';x.fillText(s,W/2,y);x.restore()}
+function portrait(id,px,py,w,h,t=0){const im=characters[id];if(!im)return;x.save();x.translate(px,py+Math.sin(t*2.2)*9);x.rotate(Math.sin(t*1.5)*.018);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=25;x.shadowOffsetY=18;x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+function sceneArt(s,t){const p=(t-s.a)/4,who=s.who;
+if(who.length===1){portrait(who[0],540,1120,640,1216,t)}
+else {const count=who.length,ww=count===4?300:390,hh=count===4?570:740,gap=count===4?250:330,start=540-(count-1)*gap/2;who.forEach((id,i)=>portrait(id,start+i*gap,1120,ww,hh,t+i*.22))}
+x.fillStyle='#e8c96f';x.font='900 32px Arial';x.textAlign='center';x.fillText(s.label,540,1630);
 }
-window.renderAt=renderAt;renderAt(0);
+function renderAt(t){x.clearRect(0,0,W,H);const s=scenes.find(q=>t>=q.a&&t<q.b)||scenes[5];
+x.fillStyle='#527b9b';x.fillRect(0,0,W,H);
+for(let i=0;i<9;i++){x.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(12,38,61,.08)';x.beginPath();x.moveTo(i*140,230);x.lineTo(i*140+90,230);x.lineTo(i*140+180,1700);x.lineTo(i*140+90,1700);x.fill()}
+x.fillStyle='#102b48';x.fillRect(0,0,W,190);x.fillStyle='#e7c66c';x.fillRect(0,185,W,12);
+x.textAlign='center';x.fillStyle='#f1d27c';x.font='bold 34px Arial';x.fillText('PAPERCUT • CINE EN 30 SEGUNDOS',540,105);
+sceneArt(s,t);
+x.fillStyle='#102b48';x.fillRect(38,265,1004,310);x.strokeStyle='#e8c96f';x.lineWidth=7;x.strokeRect(38,265,1004,310);
+text(s.top,385,57);text(s.bottom,485,53);
+x.fillStyle='#102b48';x.fillRect(0,1770,W,150);x.fillStyle='#e8c96f';x.font='bold 30px Arial';x.fillText('AVENGERS: DOOMSDAY  •  OPINIÓN',540,1830);
+x.fillStyle='rgba(255,255,255,.35)';x.fillRect(80,1880,920,8);x.fillStyle='#e8c96f';x.fillRect(80,1880,920*clamp(t/24,0,1),8);
+}
+window.assetsReady=Promise.all(loaded);window.renderAt=renderAt;window.assetsReady.then(()=>renderAt(0));
 </script></body></html>
